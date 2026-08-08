@@ -128,7 +128,7 @@
   <macro name="title">
     <choose>
       <if type="report thesis" match="any">
-        <text variable="title"/>
+        <text variable="title" font-style="italic"/>
         <group prefix=". " delimiter=" ">
           <text variable="genre"/>
           <group delimiter=" ">
@@ -137,6 +137,9 @@
           </group>
         </group>
       </if>
+      <else-if type="bill book graphic legal_case motion_picture report song manuscript speech" match="any">
+        <text variable="title" font-style="italic"/>
+      </else-if>
       <else>
         <text variable="title"/>
       </else>
@@ -324,7 +327,7 @@
             <text macro="container-contributors"/>
             <text macro="secondary-contributors"/>
             <group delimiter=", ">
-              <text variable="container-title"/>
+              <text variable="container-title" font-style="italic"/>
               <text variable="collection-title"/>
             </group>
           </group>
